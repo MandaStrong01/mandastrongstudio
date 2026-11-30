@@ -852,7 +852,7 @@ export default function Studio() {
   async function designFromIdea() {
     const idea = fixEnc(String(onePrompt || "")).trim();
     if (!idea) { setAddMsg("Type your idea in the box first."); return; }
-    setDesigning(true); setErr(""); setAddMsg(""); setPct(2); setStage("Designing your film from your idea…");
+    setDesigning(true); setErr(""); setAddMsg(""); setPct(2); setStage("Developing your film from your idea…");
     const ask = async (prompt, max) => {
       for (let t = 0; t < 2; t++) {
         try {
@@ -905,7 +905,7 @@ export default function Studio() {
           }
           const vis = (txt.split(/\r?\n/).find(l => /^VISUAL:/i.test(l.trim())) || "").replace(/^VISUAL:\s*/i, "").trim() || scs[i].summary;
           out[i] = { vis, lines };
-          done++; setStage("Writing your film: scene " + done + " of " + scs.length + "…"); setPct(2 + Math.round(4 * done / scs.length));
+          done++; setStage("Writing scene " + done + " of " + scs.length + "…"); setPct(2 + Math.round(4 * done / scs.length));
         }
       };
       await Promise.all([worker(), worker(), worker()]);
@@ -934,7 +934,7 @@ export default function Studio() {
       if (!photos.length && !clips.length) {
         const made = [];
         for (let k = 0; k < Math.min(8, chars.length); k++) {
-          setStage("Making the characters from your idea: " + chars[k].name + " (" + (k + 1) + " of " + Math.min(8, chars.length) + ")…");
+          setStage("Casting: " + chars[k].name + " (" + (k + 1) + " of " + Math.min(8, chars.length) + ")…");
           try {
             const u = await seRun({ kind: "image", aspect_ratio: "1:1", tool: animated ? "animated-characters-generator" : "general", prompt: (animated ? "Pixar-style 3D animated character, soft rounded face, " : "photorealistic portrait, ") + chars[k].who + ". " + (o.look || "") + " Full body, plain soft background, one character only, facing the camera." }, 4);
             const b = await toBlob(u); const d = await readAsDataURL(b);
@@ -943,7 +943,7 @@ export default function Studio() {
         }
         if (made.length) setPhotos(p => [...p, ...made]);
       }
-      setDesigning(false); setStage("Your film is written: " + scs.length + " scenes, " + sp.length + " spoken lines. Making it now…");
+      setDesigning(false); setStage("Script complete: " + scs.length + " scenes, " + sp.length + " lines of dialogue. Production is starting…");
       setAutoMake(true);
     } catch (e) {
       setDesigning(false); setErr(String((e && e.message) || e)); setStage("");
@@ -1468,7 +1468,7 @@ export default function Studio() {
           <p>Describe your film. The engine makes it.</p>
         </div>}
         {!simple && <div className="lab">ONE PROMPT — PUT EVERYTHING IN ONE BOX</div>}
-        <textarea className="ta op" value={onePrompt} onChange={e => setOnePrompt(fixEnc(e.target.value))} placeholder={simple ? "Type or paste your idea here, then press MAKE MY MOVIE. A few sentences is enough: the film is written for you, and the settings, characters and voices fill themselves in. You can add your own pictures, clips and voices after the idea, or leave them out.\n\nOr paste a full prompt, script and voices:\n\nPROMPT: describe your film: story, look, camera, light, weather, sound, length and clip length (e.g. 60 min, 60 seconds per clip).\nSCRIPT: every spoken line with the speaker in [BRACKETS].\nVOICES: who uses which voice, e.g. DOXY'S VOICE: Santa, Max.\n\nThe settings fill themselves in from your words." : "Title: Santa's List: The Book of Names\nLength: 60 min\n[SANTA] Ho ho ho!\n[LILY] I made a list!\nEverything else (directions, description, voices) goes on its own lines."} />
+        <textarea className="ta op" value={onePrompt} onChange={e => setOnePrompt(fixEnc(e.target.value))} placeholder={simple ? "Enter your idea, then press MAKE MY MOVIE. A few sentences is enough. The script, settings, cast and voices are created from your idea. Your own pictures, clips and voices are optional and can be added afterwards.\n\nOr enter a full prompt, script and voices:\n\nPROMPT: describe your film: story, look, camera, light, weather, sound, length and clip length (e.g. 60 min, 60 seconds per clip).\nSCRIPT: every spoken line with the speaker in [BRACKETS].\nVOICES: who uses which voice, e.g. DOXY'S VOICE: Santa, Max.\n\nThe settings fill themselves in from your words." : "Title: Santa's List: The Book of Names\nLength: 60 min\n[SANTA] Ho ho ho!\n[LILY] I made a list!\nEverything else (directions, description, voices) goes on its own lines."} />
         <button className="go" style={{ marginTop: 10, display: simple ? "none" : undefined }} onClick={() => { const n = splitPrompt(); if (n) setAutoMake(true); else designFromIdea(); }}>SPLIT AND MAKE MY MOVIE</button>
         {simple && <div className="len">
           <div className="lenTop"><span>FILM LENGTH</span><b>{minutes >= 60 ? Math.floor(minutes / 60) + " hr" + (minutes % 60 ? " " + (minutes % 60) + " min" : "") : minutes + " min"}</b></div>
