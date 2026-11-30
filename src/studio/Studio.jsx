@@ -1658,6 +1658,7 @@ export default function Studio() {
 
         <div style={{ display: simple && !(busy || done || scenes.length > 0 || exp.files.length > 0) ? "none" : undefined }}>
         <div className="lab">{simple ? "YOUR FILM" : "12 · PREVIEW"}</div>
+        {exp.files.length > 0 && !exp.busy && exp.files[0].url && <div style={{ marginBottom: 14 }}><div className="lab">FINISHED FILM · ONE FILE, PLAYS FROM START TO END</div><video key={exp.files[0].url} controls playsInline preload="metadata" src={exp.files[0].url} style={{ width: "100%", maxHeight: 640, background: "#000", borderRadius: 3 }} /><div className="msg">This is the joined film you will download. The scene preview below is only a check while the film is being made.</div></div>}
         <div className="out">
           <div>
             <div ref={wrapRef} className="pv" style={{ aspectRatio: (RATIOS[ratio] || [16, 9]).join("/"), maxHeight: ratio === "9:16" ? 620 : undefined, margin: ratio === "9:16" ? "0 auto" : undefined }}>
