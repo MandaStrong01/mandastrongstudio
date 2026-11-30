@@ -930,11 +930,11 @@ export default function Studio() {
       setTitle(title); setMinutes(mins); if (animated) { setKind("Animation"); setStyle("Animated"); } else setKind("Movie");
       setCharVoices(true); setVoiceMode("engine"); if (musicMode === "off") setMusicMode("library");
       setNarr(sp.join("\n")); setScript(dir);
-      // No pictures of your own? The engine draws one picture per character from the prompt, so every scene starts from the same faces.
+      // No pictures of your own? The engine makes one picture per character from the prompt, so every scene starts from the same faces.
       if (!photos.length && !clips.length) {
         const made = [];
         for (let k = 0; k < Math.min(8, chars.length); k++) {
-          setStage("Drawing the characters from your idea: " + chars[k].name + " (" + (k + 1) + " of " + Math.min(8, chars.length) + ")…");
+          setStage("Making the characters from your idea: " + chars[k].name + " (" + (k + 1) + " of " + Math.min(8, chars.length) + ")…");
           try {
             const u = await seRun({ kind: "image", aspect_ratio: "1:1", tool: animated ? "animated-characters-generator" : "general", prompt: (animated ? "Pixar-style 3D animated character, soft rounded face, " : "photorealistic portrait, ") + chars[k].who + ". " + (o.look || "") + " Full body, plain soft background, one character only, facing the camera." }, 4);
             const b = await toBlob(u); const d = await readAsDataURL(b);
